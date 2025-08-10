@@ -1,0 +1,56 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace COPPEL
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void btnGUARDAR_Click(object sender, EventArgs e)
+        {
+            using (SqlConnection cn = new SqlConnection("Data Source=ANA_VDZ;Initial Catalog=COPPEL;Integrated Security=True"))
+            {
+                SqlCommand cmd = new SqlCommand(
+       "INSERT INTO EMPLEADOS(ID_EMPLEADO, NOMBRE, APELLIDO_PATERNO, APELLIDO_MATERNO, FECHA_NACIMIENTO, FECHA_ENTRADA, SUELDO, RFC, ID_PUESTO, ES_DIRECTIVO, DESCRIPCION_PUESTO, ID_CENTRO_TRABAJO,PRESTACION_COMBUSTIBLE) " +
+       "VALUES (@ID_EMPLEADO, @NOMBRE, @APELLIDO_PATERNO, @APELLIDO_MATERNO, @FECHA_NACIMIENTO, @FECHA_ENTRADA, @SUELDO, @RFC, @ID_PUESTO, @ES_DIRECTIVO, @DESCRIPCION_PUESTO, @ID_CENTRO_TRABAJO,@PRESTACION_COMBUSTIBLE)", cn);
+
+                cmd.Parameters.AddWithValue("@ID_EMPLEADO", Convert.ToInt32(txtID_EMPLEADO.Text));
+                cmd.Parameters.AddWithValue("@NOMBRE", txtNOMBRE.Text);
+                cmd.Parameters.AddWithValue("@APELLIDO_PATERNO", txtAPELLIDO_PATERNO.Text);
+                cmd.Parameters.AddWithValue("@APELLIDO_MATERNO", txtAPELLIDO_MATERNO.Text);
+                cmd.Parameters.AddWithValue("@FECHA_NACIMIENTO", DateTime.Parse(txtFECHA_NACIMIENTO.Text));
+                cmd.Parameters.AddWithValue("@FECHA_ENTRADA", DateTime.Parse(txtFECHA_ENTRADA.Text));
+                cmd.Parameters.AddWithValue("@SUELDO", Convert.ToDecimal(txtSUELDO.Text));
+                cmd.Parameters.AddWithValue("@RFC", txtRFC.Text);
+                cmd.Parameters.AddWithValue("@ES_DIRECTIVO", Convert.ToInt32(txtES_DIRECTIVO.Text));
+                cmd.Parameters.AddWithValue("@ID_PUESTO", Convert.ToInt32(txtID_PUESTO.Text));
+                cmd.Parameters.AddWithValue("@DESCRIPCION_PUESTO", txtDESCRIPCION_PUESTO.Text);
+                cmd.Parameters.AddWithValue("@ID_CENTRO_TRABAJO", Convert.ToInt32(txtID_CENTRO_TRABAJO.Text));
+                cmd.Parameters.AddWithValue("@PRESTACION_COMBUSTIBLE", Convert.ToDecimal(txtPRESTACION_COMBUSTIBLE.Text));
+
+                cn.Open();
+                cmd.ExecuteNonQuery();
+                cn.Close();
+                MessageBox.Show("Empleado guardado correctamente.");
+               
+
+            }
+
+        }
+    }
+
+}
+   
+
